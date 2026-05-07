@@ -1,9 +1,10 @@
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import type { ToolContext } from "../types.js";
 import { getSchemaMetadata } from "./schema.js";
 import { getPlansData } from "./plans.js";
 import { getApiEndpoints } from "./api-endpoints.js";
 
-export function registerAllResources(server: McpServer) {
+export function registerAllResources(server: McpServer, ctx: ToolContext) {
   server.resource(
     "schema",
     "zeplo://schema",
@@ -13,7 +14,7 @@ export function registerAllResources(server: McpServer) {
         {
           uri: uri.href,
           mimeType: "application/json",
-          text: JSON.stringify(await getSchemaMetadata(), null, 2),
+          text: JSON.stringify(await getSchemaMetadata(ctx), null, 2),
         },
       ],
     })
@@ -28,7 +29,7 @@ export function registerAllResources(server: McpServer) {
         {
           uri: uri.href,
           mimeType: "application/json",
-          text: JSON.stringify(await getPlansData(), null, 2),
+          text: JSON.stringify(await getPlansData(ctx), null, 2),
         },
       ],
     })

@@ -1,5 +1,4 @@
 import { defineConfig } from "tsup";
-import { resolve } from "path";
 
 export default defineConfig({
   entry: ["src/index.ts"],
@@ -21,10 +20,4 @@ export default defineConfig({
     "zod",
     "dotenv",
   ],
-  esbuildOptions(options) {
-    options.alias = {
-      "@shared": resolve(__dirname, "../../shared"),
-      "@zeplo/core": resolve(__dirname, "../zeplo-core/index.ts"),
-    };
-  },
 });

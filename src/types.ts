@@ -6,9 +6,6 @@ export interface PaginatedResult<T> {
   totalPages: number;
 }
 
-export interface ToolResponse {
-  content: Array<{
-    type: "text";
-    text: string;
-  }>;
+export interface ToolContext {
+  isApiMode: boolean;
 }

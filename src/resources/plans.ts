@@ -1,21 +1,9 @@
-import { db } from "../db.js";
-import { plans } from "@shared/schema";
+import type { ToolContext } from "../types.js";
+import { apiClient } from "../api-client.js";
 
-export async function getPlansData(): Promise<object> {
-  const allPlans = await db
-    .select({
-      id: plans.id,
-      name: plans.name,
-      description: plans.description,
-      popular: plans.popular,
-      monthlyPrice: plans.monthlyPrice,
-      annualPrice: plans.annualPrice,
-      features: plans.features,
-      permissions: plans.permissions,
-    })
-    .from(plans);
-  return {
-    availablePlans: allPlans,
-    total: allPlans.length,
-  };
+export async function getPlansData(ctx: ToolContext): Promise<object> {
+  if (ctx.isApiMode) {
+    return (await apiClient.getAccount()) as object;
+  }
+  return { availablePlans: [], total: 0, message: "Direct DB mode requires @shared/schema" };
 }

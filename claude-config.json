@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "zeplo": {
+      "command": "node",
+      "args": ["/absolute/path/to/zeplomcp/dist/index.js"],
+      "env": {
+        "API_V1_URL": "https://zeplo.ai/api/v1",
+        "API_KEY": "API Key",
+        "API_SECRET": "API Secret",
+        "CHANNEL_ID": "CHANNEL ID"
+      }
+    }
+  }
+}

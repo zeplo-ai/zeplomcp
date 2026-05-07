@@ -8,15 +8,11 @@
     "skipLibCheck": true,
     "resolveJsonModule": true,
     "outDir": "./dist",
-    "rootDir": "../..",
+    "rootDir": ".",
     "baseUrl": ".",
     "lib": ["ES2022"],
-    "types": ["node"],
-    "paths": {
-      "@shared/*": ["../../shared/*"],
-      "@zeplo/core": ["../zeplo-core/index.ts"]
-    }
+    "types": ["node"]
   },
-  "include": ["src/**/*", "../../shared/**/*"],
+  "include": ["src/**/*"],
   "exclude": ["node_modules", "dist"]
 }
