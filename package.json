@@ -1,0 +1,48 @@
+{
+  "name": "@zeplo/mcp-server",
+  "version": "1.0.0",
+  "description": "MCP server for Zeplo WhatsApp Marketing Platform - AI-powered campaign, contact, and conversation management",
+  "type": "module",
+  "main": "./dist/index.js",
+  "bin": {
+    "zeplo-mcp-server": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsx src/index.ts",
+    "start": "node dist/index.js",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "zeplo",
+    "whatsapp",
+    "mcp",
+    "model-context-protocol",
+    "marketing",
+    "automation"
+  ],
+  "author": "Zeplo",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "dotenv": "^16.4.7",
+    "drizzle-orm": "^0.39.3",
+    "drizzle-zod": "^0.7.0",
+    "pg": "^8.16.3",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/pg": "^8.11.0",
+    "tsup": "^8.3.5",
+    "tsx": "^4.19.1",
+    "typescript": "^5.6.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
